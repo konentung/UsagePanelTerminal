@@ -48,7 +48,7 @@ export interface ProjectShare {
 export interface ProjectDay {
   date: string;
   isCurrentWeek: boolean;
-  /** 與 projects 同順序；以本週總量為 1，所以上週的日子加總可能超過 1。 */
+  /** 與 projects 同順序；以本週總量為 1，重設前的用量不列入。 */
   claudeShares: number[];
 }
 

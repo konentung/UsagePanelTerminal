@@ -32,6 +32,20 @@ test("Claude /usage：解析工作階段、每週與個別模型上限", () => {
   ]);
 });
 
+test("Claude /usage：重置時間也接受逗號格式", () => {
+  const windows = parseUsageText(
+    [
+      "Current session: 12% used · 2h 6m of 5h · resets Dec 25, 10pm (Etc/GMT-8)",
+      "Current week (all models): 53% used · day 3 of 7 · resets Dec 31, 3:30am (Etc/GMT-8)",
+    ].join("\n"),
+    NOW,
+  );
+  expect(windows.map(({ resetsAt }) => resetsAt)).toEqual([
+    new Date(2026, 11, 25, 22).getTime(),
+    new Date(2026, 11, 31, 3, 30).getTime(),
+  ]);
+});
+
 test("Claude 合併來源：取較新的一筆，重置時間已過則不沿用百分比", () => {
   const entry = (used: number, resetsAt: number, capturedAt: number) => ({
     used_percentage: used,

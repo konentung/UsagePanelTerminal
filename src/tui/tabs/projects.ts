@@ -55,7 +55,7 @@ function daysCard(days: ProjectDay[], projects: ProjectShare[], weekPercent: num
         const lines = drawStack(bar.segments, max, CHART_ROWS, barWidth);
         // 數值放在長條正上方。
         const height = bar.total > 0 ? Math.ceil(Math.max(1, Math.round((bar.total / max) * CHART_ROWS * 2)) / 2) : 0;
-        const label = fit(COLORS.muted(formatPercent(bar.total)), barWidth);
+        const label = fit(COLORS.muted(formatPercent(bar.isCurrentWeek ? bar.total : null)), barWidth);
         const cells = [" ".repeat(barWidth), ...lines];
         cells[CHART_ROWS - height] = label;
         const weekday = WEEKDAYS[parseDateKey(bar.date).getDay()] ?? "";
@@ -64,7 +64,7 @@ function daysCard(days: ProjectDay[], projects: ProjectShare[], weekPercent: num
       return [
         COLORS.muted("近 7 天 · Claude · 占每週上限"),
         ...Array.from({ length: CHART_ROWS + 2 }, (_, line) => columns.map((cells) => `${cells[line]}  `).join("")),
-        ...wrap("粗體為本週；重設當天含重設前的用量，加總可能高於本週已用。", width).map(COLORS.muted),
+        ...wrap("粗體為本週；重設前的用量無法換算，不列入。", width).map(COLORS.muted),
       ];
     },
   });
@@ -123,7 +123,7 @@ export function renderProjects(snapshot: UsageSnapshot, now: number, width: numb
     return week && getCurrentPercent(week, now);
   };
   const claudePercent = getPercent("claude");
-  const notice = "這一頁都是推估：以官方的本週總百分比，依這台 Mac 的 Token 紀錄分配到各專案。網頁對話與其他裝置的用量無法分開計算。";
+  const notice = "這一頁都是推估：以官方的本週總百分比，依這台電腦的 Token 紀錄分配到各專案。網頁對話與其他裝置的用量無法分開計算。";
   return [
     ...wrap(notice, width - 2).map((line) => ` ${COLORS.muted(line)}`),
     ...row(

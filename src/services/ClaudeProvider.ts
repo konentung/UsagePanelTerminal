@@ -37,9 +37,9 @@ export function parseStatuslineUsage(raw: unknown): UsageWindow[] {
   return windows;
 }
 
-/** 解析「resets Dec 31 at 3am」；CLI 使用本機時區且不含年份。 */
+/** 解析「resets Dec 31 at 3am」或「resets Dec 31, 3am」；CLI 使用本機時區且不含年份。 */
 function parseResetTime(line: string, now: number): number | null {
-  const match = /resets ([A-Z][a-z]{2}) (\d{1,2}) at (\d{1,2})(?::(\d{2}))?(am|pm)/.exec(line);
+  const match = /resets ([A-Z][a-z]{2}) (\d{1,2})(?: at|,) (\d{1,2})(?::(\d{2}))?(am|pm)/.exec(line);
   if (!match) return null;
   const month = MONTHS.indexOf(match[1] ?? "");
   if (month < 0) return null;

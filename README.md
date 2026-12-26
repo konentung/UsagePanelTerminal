@@ -6,8 +6,16 @@
 
 在專案根目錄執行：
 
+macOS、Linux 或 Git Bash：
+
 ```sh
 ./usage-panel
+```
+
+Windows PowerShell：
+
+```powershell
+bun start
 ```
 
 需要 Bun，以及已登入的 `claude` 與 `codex` CLI。執行時不需要 `bun install`，開發（型別檢查）才需要。

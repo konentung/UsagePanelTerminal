@@ -79,11 +79,14 @@ test("彙整：本週占比加總為 1，其餘專案併入「其他」", () => 
     }),
   );
   events.push({ ...events[0]!, key: "old", at: now - 10 * DAY_MS });
+  events.push({ ...events[0]!, key: "before-reset", at: now - DAY_MS - 1000, freshInput: 9999 });
   const summary = summarizeActivity(events, (name) => name, { claude: now - DAY_MS, codex: now - DAY_MS }, now);
   expect(summary.projects.map(({ name }) => name)).toEqual(["a", "b", "c", "d", "其他"]);
   expect(summary.projects.reduce((sum, project) => sum + project.claudeShare, 0)).toBeCloseTo(1);
   expect(summary.projects.at(-1)?.sessions).toBe(2);
   expect(summary.weekCurve.at(-1)?.share).toBeCloseTo(1);
   expect(summary.daily).toHaveLength(30);
-  expect(summary.daily.reduce((sum, day) => sum + day.requests.claude, 0)).toBe(7);
+  expect(summary.daily.reduce((sum, day) => sum + day.requests.claude, 0)).toBe(8);
+  // 重設前的用量不列入，每日加總要等於本週已用。
+  expect(summary.projectDays.flatMap((day) => day.claudeShares).reduce((sum, share) => sum + share, 0)).toBeCloseTo(1);
 });

@@ -71,9 +71,6 @@ export function summarizeActivity(
     if (event.service === "claude") {
       day.claudeFreshInput += event.freshInput;
       day.claudeOutput += event.output;
-      const projectWeights = claudeByDay.get(date) ?? new Map<string, number>();
-      projectWeights.set(project, (projectWeights.get(project) ?? 0) + weight);
-      claudeByDay.set(date, projectWeights);
     }
 
     const modelKey = `${event.service}:${event.model}`;
@@ -94,6 +91,10 @@ export function summarizeActivity(
     if (event.service === "claude") {
       const hour = Math.min(curveHours.length - 1, Math.floor((event.at - weekStarts.claude) / HOUR_MS));
       curveHours[hour] = (curveHours[hour] ?? 0) + weight;
+      // 換算比例只適用本週，重設前的用量不能一起算。
+      const projectWeights = claudeByDay.get(date) ?? new Map<string, number>();
+      projectWeights.set(project, (projectWeights.get(project) ?? 0) + weight);
+      claudeByDay.set(date, projectWeights);
     }
   }
 

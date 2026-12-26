@@ -8,5 +8,5 @@ export function findWeek(windows: UsageWindow[]): UsageWindow | null {
 }
 
 export function activityStatus(snapshot: UsageSnapshot): string[] {
-  return ["", COLORS.muted(` ${snapshot.activityError ?? "正在統計這台 Mac 近 30 天的紀錄…"}`)];
+  return ["", COLORS.muted(` ${snapshot.activityError ?? "正在統計這台電腦近 30 天的紀錄…"}`)];
 }

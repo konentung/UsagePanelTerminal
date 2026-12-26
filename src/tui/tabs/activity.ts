@@ -18,7 +18,7 @@ function todayCard({ daily }: ActivitySummary): Block {
   const sum = (days: DailyUsage[], id: ServiceId) => days.reduce((total, day) => total + day[id], 0);
   return card({
     title: "今日 Token",
-    aside: "這台 Mac · 含快取",
+    aside: "這台電腦 · 含快取",
     body: (width) =>
       inline(
         width,
