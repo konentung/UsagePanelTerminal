@@ -1,11 +1,13 @@
 # UsagePanelTerminal
 
-終端機版 AI 額度用量面板，不需要伺服器或瀏覽器。資料讀取程式取自 `~/Desktop/UsagePanel`。
+終端機版 AI 額度用量面板，不需要伺服器或瀏覽器。資料讀取程式取自 UsagePanel 專案。
 
 ## 執行
 
+在專案根目錄執行：
+
 ```sh
-~/Desktop/Code/UsagePanelTerminal/usage-panel
+./usage-panel
 ```
 
 需要 Bun，以及已登入的 `claude` 與 `codex` CLI。執行時不需要 `bun install`，開發（型別檢查）才需要。
